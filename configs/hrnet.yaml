@@ -1,0 +1,38 @@
+# Default experiment: HRNet (same layout as the 2024 Keras model) on 64-mel log spectrograms.
+# Override any value on the command line, e.g.  uv run birdclf-train train.epochs=5
+data_dir: ~/data/bird-audio-62   # train/<species>/... and valid/<species>/... (or set DATA_DIR)
+features_dir: features
+run_dir: runs/hrnet
+
+audio:
+  sample_rate: 32000
+  n_fft: 1024
+  hop_length: 320       # 100 spectrogram frames per second
+  n_mels: 64
+  fmin: 50
+  fmax: 14000
+  segment_frames: 512   # ~5.1 s window seen by the network
+  max_seconds: 30
+
+model:
+  widths: [32, 64, 128, 256]
+  blocks_per_branch: 4
+  stem_channels: 64
+  stem_stride: 4        # 4 = standard HRNet stem (~4 min/epoch on a GTX 1660 Ti); 2 = 2024 layout
+  dropout: 0.3
+
+train:
+  epochs: 30
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_epochs: 2
+  label_smoothing: 0.1
+  sampling_power: 0.5
+  mixup_alpha: 0.4
+  spec_augment: true
+  patience: 10
+  num_workers: 6
+  amp: false            # fp32 is faster AND correct on a GTX 1660 Ti (see README)
+  eval_crops: 3
+  seed: 42

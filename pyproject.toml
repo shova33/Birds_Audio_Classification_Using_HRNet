@@ -1,0 +1,62 @@
+[project]
+name = "birdclf"
+version = "0.2.0"
+description = "Bird species classification from audio (62 species) with an HRNet on log-mel spectrograms"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "librosa>=0.11",
+    "soundfile>=0.13",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+]
+
+[project.scripts]
+birdclf-preprocess = "birdclf.preprocess:main"
+birdclf-train = "birdclf.train:main"
+birdclf-evaluate = "birdclf.evaluate:main"
+birdclf-predict = "birdclf.predict:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "ipykernel"]
+app = ["streamlit>=1.40"]
+# PyTorch backend: exactly one of these is installed.
+# Local default = cu128 (GPU). CI: uv sync --no-default-groups --group dev --group cpu
+cu128 = ["torch>=2.11,<2.12"]
+cpu = ["torch>=2.11,<2.12"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = ["dev", "app", "cu128"]
+conflicts = [[{ group = "cpu" }, { group = "cu128" }]]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", group = "cpu" }, { index = "pytorch-cu128", group = "cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["legacy"]  # original 2024 code, kept unchanged for reference
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
