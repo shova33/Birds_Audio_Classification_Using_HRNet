@@ -82,7 +82,7 @@ def main() -> None:
     cfg = load_config(run_dir / "config.yaml")
     classes = ckpt["classes"]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    amp = device.type == "cuda"
+    amp = cfg.train.amp and device.type == "cuda"  # fp16 is broken on some GPUs, see README
 
     model = HRNetClassifier(len(classes), cfg.model)
     model.load_state_dict(ckpt["model"])
