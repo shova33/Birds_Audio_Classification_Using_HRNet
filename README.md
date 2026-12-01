@@ -1,6 +1,6 @@
 # 🐦 Bird species classification from audio (HRNet)
 
-[![CI](https://github.com/shova33/bird-audio-classification/actions/workflows/ci.yml/badge.svg)](https://github.com/shova33/bird-audio-classification/actions/workflows/ci.yml)
+[![CI](https://github.com/shova33/Birds_Audio_Classification_Using_HRNet/actions/workflows/ci.yml/badge.svg)](https://github.com/shova33/Birds_Audio_Classification_Using_HRNet/actions/workflows/ci.yml)
 
 Identify **62 bird species** found in Nepal and South Asia from a recording of their call.
 Audio is turned into a log-mel spectrogram, and a **High-Resolution Network (HRNet)** classifies it.
@@ -56,8 +56,8 @@ The list of excluded files is written to `features/excluded_duplicates.csv`.
 Requires Linux or WSL2, [uv](https://docs.astral.sh/uv/) and, for training, an NVIDIA GPU.
 
 ```bash
-git clone https://github.com/shova33/bird-audio-classification.git
-cd bird-audio-classification
+git clone https://github.com/shova33/Birds_Audio_Classification_Using_HRNet.git
+cd Birds_Audio_Classification_Using_HRNet
 uv sync                                    # Python 3.12 + PyTorch (CUDA 12.8) + dependencies
 
 uv run birdclf-preprocess                  # audio -> features/ (one time)
